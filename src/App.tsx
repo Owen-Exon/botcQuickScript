@@ -2,11 +2,23 @@ import './App.css'
 import { ScriptContainer } from './ScriptContainer'
 import React,{ useState } from 'react'
 import roles from "./botcData/roles.json"
-import { createDefaultGroupedCharacters, type character, type groupedCharacters, type jinx } from './types/botcTypes'
+import jinxes from "./botcData/jinxes.json"
+import { createDefaultGroupedCharacters, type character, type groupedCharacters, type characterJinxes } from './types/botcTypes'
 
-function findRole(roleName:string): character|undefined {
+function findRole(roleName:string): character {
   const role = roles.find((role) => (role.id === roleName))
-  if (!role) {return} 
+  if (!role) {return {
+    id:"character error",
+    name:"character error",
+    edition:"character error",
+    team:"Loric",
+    icon:"botcIcon/custom.webp",
+    reminders:[],
+    setup:false,
+    ability:"Character Error",
+    flavor:"Character Error",
+  }}
+
   const char = {
     ...role,
     icon: `botcIcon/${role.id}${
@@ -21,9 +33,12 @@ function findRole(roleName:string): character|undefined {
   return char 
 }
 
+const djinnChar = findRole("djinn")
+
 export default function App() {
-  const [jsonData,setjsonData] = useState<object>()
+  // const [jsonData,setjsonData] = useState<object>()
   const [scriptCharacters, setScriptCharacters] = useState<groupedCharacters>(createDefaultGroupedCharacters);
+  const [scriptJinxes,setScriptJinxes] = useState<characterJinxes[]>([]);
   const [name,setName] = useState("Unnamed Script");
   const [author,setAuthor] = useState("Unknown")
   const [bootlegger,setBootlegger] = useState<string[]>([])
@@ -38,15 +53,34 @@ export default function App() {
       const text = await file.text();
       const json = JSON.parse(text) as (object|string)[];
       
-      setjsonData(json)
+      // setjsonData(json)
 
       const newGroupedChars = createDefaultGroupedCharacters()
+      const newJinxes:characterJinxes[] = []
 
       json.forEach(item => {
         if (typeof item === 'string') {
+          if (item === 'djinn') {return}
+          
           const role = findRole(item)
-          if (!role) {return}
           newGroupedChars[role.team as keyof groupedCharacters].push(role)
+
+          const possibleJinxes = jinxes.find((char) => char.id === item)?.jinx
+          if (!possibleJinxes) {return}
+
+          const jinxedChars = possibleJinxes
+            .filter((possibleJinx) => json.includes(possibleJinx.id))
+            .map((charJinx) => {return {
+              character:findRole(charJinx.id),reason:charJinx.reason
+            }})
+          
+            if (jinxedChars.length === 0) {return}
+
+          newJinxes.push({
+            character:role,
+            jinxes:jinxedChars
+          })
+
         } else if (typeof item === 'object') {
           if (!("id" in item)) {return}
           if (item.id === "_meta") {
@@ -58,7 +92,16 @@ export default function App() {
           console.error("Unexpected Data Type")
         }
       });
+      newJinxes.sort((a,b) => {
+        if (a.character <= b.character) {
+          return -1
+        } else {
+          return 1
+        }
+      })
+      if (newJinxes.length > 0 && !newGroupedChars.loric.includes(djinnChar)) {newGroupedChars.fabled.splice(0,0,{...djinnChar})}
       setScriptCharacters(newGroupedChars)
+      setScriptJinxes(newJinxes)
     } catch {
       alert("error")
     }
@@ -68,23 +111,26 @@ export default function App() {
   return (
     <>
       <div id='leftColumn'>
-        <h2>Select JSON File</h2>
+        <h1>Select Script</h1>
+        <br />
         <input
           type="file"
           accept=".json"
           onChange={(e) => {void onFileChange(e)}}
         />
+        <br /><br />
+        <label htmlFor="noCols"># Columns </label>
         <input
           type="number"
+          name='noCols'
           onChange={(e) => {setNoCols(parseInt(e.target.value))}}
           value={noCols}
         />
-        {jsonData && (
-          <pre id='jsonDisplay'>{JSON.stringify(jsonData, null, 2)}</pre>
-        )}
+        
+        {/* {jsonData && (<pre id='jsonDisplay'>{JSON.stringify(jsonData, null, 2)}</pre>)} */}
       </div>
       <div id="rightColumn">
-        <ScriptContainer name={name} author={author} scriptCharacters={scriptCharacters} bootlegger={bootlegger} noCols={noCols}></ScriptContainer>
+        <ScriptContainer name={name} author={author} scriptCharacters={scriptCharacters} bootlegger={bootlegger} noCols={noCols} jinxes={scriptJinxes}></ScriptContainer>
       </div>
     </>
   );

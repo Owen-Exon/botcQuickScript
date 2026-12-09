@@ -1,7 +1,5 @@
-:root {
-  --primary-background: #ddd;
-  --text-color:#000
-}
+/* :root { */
+/* } */
 
 * {
   margin: 0;
@@ -28,7 +26,7 @@ body {
 
 #ScriptContainer {
   width: 1000px;
-  height: 2000px;
+  /* height: 2000px; */
   background-image: url("./background.webp");
   background-size: cover;
 }
@@ -59,6 +57,10 @@ body {
   overflow-y: hidden;
 }
 
+.characterElement {
+  position: relative;
+}
+
 .characterIcon {
   width: 100%;
   scale: 1.2;
@@ -70,9 +72,11 @@ body {
 
 #scriptInfoContainer {
   padding: 20px;
+  padding-bottom: 0;
 }
 
 #charactersContainer {
+  padding: 20px;
   position: relative;
 }
 
@@ -90,4 +94,18 @@ body {
   font-size: 20px;
   font-style: italic;
   font-weight: 400;
+}
+
+.jinxContainer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+}
+
+.characterJinx {
+  width: 100%;
+  scale: 1.5;
 }

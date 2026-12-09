@@ -33,3 +33,13 @@ export function createDefaultGroupedCharacters(): groupedCharacters {
     traveller:[],
   };
 }
+
+export interface characterJinxes {
+  character:character,
+  jinxes:jinx[]
+}
+
+export interface jinx {
+  character:character;
+  reason:string
+}

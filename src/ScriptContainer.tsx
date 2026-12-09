@@ -1,5 +1,5 @@
 import './App.css'
-import type { groupedCharacters } from './types/botcTypes'
+import type { groupedCharacters, characterJinxes } from './types/botcTypes'
 import { CharacterGroup } from './CharacterGroup';
 
 interface ScriptContainerProps {
@@ -8,9 +8,10 @@ interface ScriptContainerProps {
   scriptCharacters:groupedCharacters;
   bootlegger:string[];
   noCols:number;
+  jinxes:characterJinxes[];
 }
 
-export function ScriptContainer({name,author,scriptCharacters,noCols}:ScriptContainerProps) {
+export function ScriptContainer({name,author,scriptCharacters,noCols,jinxes}:ScriptContainerProps) {
   return (
     <div id='ScriptContainer'>
       <div id="scriptInfoContainer">
@@ -18,12 +19,13 @@ export function ScriptContainer({name,author,scriptCharacters,noCols}:ScriptCont
         <h2 id='scriptAuthor'>{author}</h2>
       </div>
       <div id="charactersContainer">
-        <CharacterGroup group={scriptCharacters.townsfolk} noCols={noCols}></CharacterGroup>
-        <CharacterGroup group={scriptCharacters.outsider} noCols={noCols}></CharacterGroup>
-        <CharacterGroup group={scriptCharacters.minion} noCols={noCols}></CharacterGroup>
-        <CharacterGroup group={scriptCharacters.demon} noCols={noCols}></CharacterGroup>
-        <CharacterGroup group={scriptCharacters.loric} noCols={noCols}></CharacterGroup>
-        <CharacterGroup group={scriptCharacters.fabled} noCols={noCols}></CharacterGroup>
+        <CharacterGroup group={scriptCharacters.townsfolk} noCols={noCols} jinxes={jinxes}/>
+        <CharacterGroup group={scriptCharacters.outsider} noCols={noCols} jinxes={jinxes}/>
+        <CharacterGroup group={scriptCharacters.minion} noCols={noCols} jinxes={jinxes}/>
+        <CharacterGroup group={scriptCharacters.demon} noCols={noCols} jinxes={jinxes}/>
+        <CharacterGroup group={scriptCharacters.fabled.concat(scriptCharacters.loric)} noCols={noCols} jinxes={jinxes}/>
+        {/* <CharacterGroup group={scriptCharacters.fabled} noCols={noCols} jinxes={jinxes}/> */}
+        {/* <CharacterGroup group={scriptCharacters.loric} noCols={noCols} jinxes={jinxes}/> */}
       </div>
     </div>
   )
