@@ -1,0 +1,93 @@
+:root {
+  --primary-background: #ddd;
+  --text-color:#000
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  font-family:Georgia, 'Times New Roman', Times, serif;
+}
+
+.TrueCentre {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fullSize {
+  width: 100%;
+  height: 100%;
+}
+
+#ScriptContainer {
+  width: 1000px;
+  height: 2000px;
+  background-image: url("./background.webp");
+  background-size: cover;
+}
+
+#root {
+  display: flex;
+  padding: 10px;
+  width: 100%;
+}
+
+#leftColumn {
+  flex: 1;
+  word-wrap: normal;
+}
+
+#scriptAuthor::before {
+  content: "by ";
+  color: #555;
+}
+
+#jsonDisplay {
+  text-wrap: auto;
+}
+
+.CharacterGrid {
+  display: grid;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.characterIcon {
+  width: 100%;
+  scale: 1.2;
+}
+
+#scriptName {
+  font-size: 50px;
+}
+
+#scriptInfoContainer {
+  padding: 20px;
+}
+
+#charactersContainer {
+  position: relative;
+}
+
+.CharacterGrid:not(.noBar)::before{
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background-image: linear-gradient(90deg, #0000,#000a,#0000);
+  mix-blend-mode: multiply;
+}
+
+#scriptAuthor {
+  font-size: 20px;
+  font-style: italic;
+  font-weight: 400;
+}
