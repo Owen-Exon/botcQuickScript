@@ -4,6 +4,8 @@ import React,{ useState } from 'react'
 import roles from "./botcData/roles.json"
 import jinxes from "./botcData/jinxes.json"
 import { createDefaultGroupedCharacters, type character, type groupedCharacters, type characterJinxes } from './types/botcTypes'
+import downloadjs from 'downloadjs';
+import html2canvas from 'html2canvas';
 
 function findRole(roleName:string): character {
   const role = roles.find((role) => (role.id === roleName))
@@ -108,6 +110,17 @@ export default function App() {
 
   };
 
+  async function handleCapture() {
+    const captureElement = document.getElementById("ScriptContainer")
+    if (!captureElement) {return}
+    captureElement.style.width = "1080px"
+
+    const canvas = await html2canvas(captureElement);
+    const dataURL = canvas.toDataURL('image/png');
+    downloadjs(dataURL, `${name} (miniScript).png`, 'image/png');
+    captureElement.style.width = "unset"
+  }
+
   return (
     <>
       <div id='leftColumn'>
@@ -126,7 +139,8 @@ export default function App() {
           onChange={(e) => {setNoCols(parseInt(e.target.value))}}
           value={noCols}
         />
-        
+        <br /><br />
+        <button onClick={() => {void handleCapture()}}>Click to Download</button>        
         {/* {jsonData && (<pre id='jsonDisplay'>{JSON.stringify(jsonData, null, 2)}</pre>)} */}
       </div>
       <div id="rightColumn">
