@@ -45,6 +45,7 @@ export default function App() {
   const [author,setAuthor] = useState("Unknown")
   const [bootlegger,setBootlegger] = useState<string[]>([])
   const [noCols,setNoCols] = useState(5)
+  const [debugMode,setDebugMode] = useState(false)
 
   async function onFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -110,24 +111,36 @@ export default function App() {
 
   };
 
+  function handleDebugChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const captureElement = document.getElementById("ScriptContainer")
+    if (!captureElement) {return}
+    setDebugMode(e.target.checked)
+    
+    if (debugMode) {captureElement.classList.remove("capture")}
+    else {captureElement.classList.add("capture")}
+  }
+
   async function handleCapture() {
     const captureElement = document.getElementById("ScriptContainer")
     if (!captureElement) {return}
-    captureElement.style.width = "1080px"
+    captureElement.classList.add("capture")
 
     const canvas = await html2canvas(captureElement);
     const dataURL = canvas.toDataURL('image/png');
     downloadjs(dataURL, `${name} (miniScript).png`, 'image/png');
-    captureElement.style.width = "unset"
+    if (!debugMode) {captureElement.classList.remove("capture")}
   }
 
   return (
     <>
       <div id='leftColumn'>
-        <h1>Select Script</h1>
+        <h1 id="pageTitle">Mini-script maker</h1>
         <br />
+        <label htmlFor="fileSelect">Select a file:</label><br />
         <input
           type="file"
+          id='fileSelect'
+          name='fileSelect'
           accept=".json"
           onChange={(e) => {void onFileChange(e)}}
         />
@@ -136,11 +149,20 @@ export default function App() {
         <input
           type="number"
           name='noCols'
+          id='noCols'
           onChange={(e) => {setNoCols(parseInt(e.target.value))}}
           value={noCols}
         />
         <br /><br />
         <button onClick={() => {void handleCapture()}}>Click to Download</button>        
+        <br /><br />
+        <label htmlFor="Debug Mode">Debug Mode </label>
+        <input 
+          id='Debug Mode'
+          type="checkbox"
+          name='Debug Mode'
+          onChange={(e) => {handleDebugChange(e)}}
+        />
         {/* {jsonData && (<pre id='jsonDisplay'>{JSON.stringify(jsonData, null, 2)}</pre>)} */}
       </div>
       <div id="rightColumn">
