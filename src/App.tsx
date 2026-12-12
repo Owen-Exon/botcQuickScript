@@ -135,6 +135,7 @@ export default function App() {
     <>
       <div id='leftColumn'>
         <h1 id="pageTitle">Mini-script maker</h1>
+        <p><em className='WORKINPROGRESS' >This page is a work in progress, it may not function as intended and not all scripts will be possible to display.</em></p>
         <br />
         <label htmlFor="fileSelect">Select a file:</label><br />
         <input
@@ -163,6 +164,8 @@ export default function App() {
           name='Debug Mode'
           onChange={(e) => {handleDebugChange(e)}}
         />
+        <br /><br />
+        <a className="toInstructionsButton" href="/miniScript"></a>
         {/* {jsonData && (<pre id='jsonDisplay'>{JSON.stringify(jsonData, null, 2)}</pre>)} */}
       </div>
       <div id="rightColumn">
